@@ -204,7 +204,7 @@ const unreadCount = useMemo(
 );
 
   const [focusSessions, setFocusSessions] = useState<FocusSession[]>([]);
-  const [studySessions, setStudySessions] = useState<StudySession[]>([]);
+  const [, setStudySessions] = useState<StudySession[]>([]);
   const [subjects, setSubjects] = useState<SubjectRecord[]>([]);
   const [exams, setExams] = useState<ExamRecord[]>([]);
   const [dataLoading, setDataLoading] = useState(true);
@@ -461,11 +461,7 @@ useEffect(() => {
     });
   }, [focusSessions]);
 
-  const totalFocusMinutes = useMemo(
-    () =>
-      focusSessions.reduce((total, session) => total + session.duration, 0),
-    [focusSessions],
-  );
+  
 
   const weeklyMinutes = useMemo(
     () => weekData.reduce((total, day) => total + day.hours * 60, 0),

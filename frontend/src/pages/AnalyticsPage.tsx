@@ -120,10 +120,7 @@ const addDays = (date: Date, days: number): Date => {
   return result;
 };
 
-const formatHours = (minutes: number): string => {
-  const hours = minutes / 60;
-  return `${Number.isInteger(hours) ? hours : hours.toFixed(1)}h`;
-};
+
 
 const formatDuration = (minutes: number): string => {
   if (minutes < 60) return `${Math.round(minutes)} min`;
@@ -235,7 +232,7 @@ export default function AnalyticsPage() {
 
   const days = getPeriodDays(period);
 
-  const { periodSessions, previousSessions, periodTotal, previousTotal } =
+  const { periodSessions, periodTotal, previousTotal } =
     useMemo(() => {
       const today = startOfDay(new Date());
       const currentStart = addDays(today, -(days - 1));
@@ -254,7 +251,6 @@ export default function AnalyticsPage() {
 
       return {
         periodSessions: current,
-        previousSessions: previous,
         periodTotal: current.reduce((sum, session) => sum + session.minutes, 0),
         previousTotal: previous.reduce(
           (sum, session) => sum + session.minutes,
